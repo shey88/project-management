@@ -1,0 +1,16 @@
+{% extends 'blog/base.html' %}
+
+{% block title %}{{ post.title }} - Simple Blog{% endblock %}
+
+{% block content %}
+    <article>
+        <h1>{{ post.title }}</h1>
+        <p class="post-meta">
+            By {{ post.author }} on {{ post.created_at|date:"F j, Y" }}
+        </p>
+        <div>
+            {{ post.content|linebreaks }}
+        </div>
+        <p><a href="{% url 'post_list' %}">← Back to all posts</a></p>
+    </article>
+{% endblock %}
